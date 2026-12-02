@@ -1,6 +1,6 @@
 # Releasing cdpify
 
-The [0.6.1 release notes](CHANGELOG.md#061---2026-12-02) document the changes
+The [0.6.1 release notes](CHANGELOG.md#061---2026-12-03) document the changes
 since 0.6.0. The package version is set in `pyproject.toml` and `uv.lock`.
 
 ## Validate the release candidate
