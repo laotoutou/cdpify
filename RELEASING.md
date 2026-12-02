@@ -66,7 +66,12 @@ environment. GitHub Actions uses that identity to publish the distributions.
    ```
 
 5. Confirm the **Publish to PyPI** workflow for `v0.6.1` succeeds and both
-   distributions appear on PyPI.
+   distributions appear on PyPI. To retry with an updated workflow, dispatch
+   it from `main` for the same tag:
+
+   ```bash
+   gh workflow run release.yaml --ref main -f tag=v0.6.1
+   ```
 
 6. Create a GitHub release for `v0.6.1` using the changelog's 0.6.1 section as
    release notes. Verify the installed version from PyPI in a clean environment
