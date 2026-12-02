@@ -22,8 +22,8 @@ uv run --extra orjson python benchmarks/runtime.py --iterations 1000 --samples 3
 The unit suite exercises both JSON backends when `orjson` is installed. The
 integration suite needs Chrome or Chromium; set `CHROME_PATH` if discovery does
 not find it. Confirm that these tests run rather than skip. They launch a
-headless browser with an isolated profile. CI additionally tests Python 3.12,
-3.13 and 3.14 on Ubuntu, Windows and macOS; require those checks to pass on the
+headless browser with an isolated profile. CI additionally tests Python 3.12
+through 3.15 on Ubuntu, Windows and macOS. Require those checks to pass on the
 release commit.
 
 Use the bundled-spec drift check above for release validation. The generator
