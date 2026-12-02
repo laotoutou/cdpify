@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [0.6.1] - Unreleased
+
+### Added
+
+- Officially support Python 3.15 and run the test suite on it with both JSON
+  backends on Ubuntu, Windows and macOS.
+
 ## [0.6.0] - 2026-11-21
 
 See the [migration guide](docs/migration.md#05x--060) before upgrading from 0.5.x.
