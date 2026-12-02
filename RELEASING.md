@@ -1,6 +1,6 @@
 # Releasing cdpify
 
-The [0.6.1 release notes](CHANGELOG.md#061---unreleased) document the changes
+The [0.6.1 release notes](CHANGELOG.md#061---2026-12-03) document the changes
 since 0.6.0. The package version is set in `pyproject.toml` and `uv.lock`.
 
 ## Validate the release candidate
@@ -48,10 +48,14 @@ README also work from the PyPI project description.
 
 ## Publish when ready
 
+The [PyPI publishing settings](https://pypi.org/manage/project/cdpify/settings/publishing/)
+must trust the `release.yaml` workflow from `mathisarends/cdpify` in the `pypi`
+environment. GitHub Actions uses that identity to publish the distributions.
+
 1. Review the 0.6.1 changelog against the changes since `v0.6.0`.
-2. Set the date in the changelog heading to the publication date (`YYYY-MM-DD`)
-   and update the link above. Commit the release changes and merge them into
-   `main` after CI passes.
+2. Confirm the changelog heading uses the publication date (`YYYY-MM-DD`)
+   and this checklist links to it. Commit the release changes and merge them
+   into `main` after CI passes.
 3. Rebuild and validate both distributions from that exact commit. Use the
    explicit 0.6.1 filenames so older files in `dist/` are excluded.
 4. Tag the validated commit and push the tag:
@@ -61,15 +65,9 @@ README also work from the PyPI project description.
    git push origin v0.6.1
    ```
 
-5. Publish the artifacts using the project's PyPI credentials:
-
-   ```bash
-   uv publish dist/cdpify-0.6.1-py3-none-any.whl dist/cdpify-0.6.1.tar.gz
-   ```
+5. Confirm the **Publish to PyPI** workflow for `v0.6.1` succeeds and both
+   distributions appear on PyPI.
 
 6. Create a GitHub release for `v0.6.1` using the changelog's 0.6.1 section as
    release notes. Verify the installed version from PyPI in a clean environment
    with `pip install "cdpify[websocket]==0.6.1"`.
-
-The repository currently has CI and weekly spec-update workflows; neither
-publishes to PyPI. Pushing a tag alone does not publish the package.
