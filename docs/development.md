@@ -63,7 +63,7 @@ Set `CHROME_PATH` if Chrome or Chromium is not found automatically.
 ### CI
 
 CI runs the unit tests with both JSON backends on Ubuntu, Windows and macOS
-with Python 3.12, 3.13 and 3.14, plus Pyright on the library and the public API
+with Python 3.12 through 3.15, plus Pyright on the library and the public API
 sample, Smelt on hand-written code and tests, the generated-code drift check
 and the integration suite against Chrome.
 
